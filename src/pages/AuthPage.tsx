@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Landmark, Mail, Lock, Eye, EyeOff, Phone, User, Loader2, XCircle } from "lucide-react"
+import { supabase } from "@/lib/supabase"
 import { useAuth } from "@/hooks/useAuth"
 import {
   loginSchema,
@@ -54,7 +55,18 @@ export default function AuthPage() {
     setIsSubmitting(true)
     try {
       await login(data.email, data.password)
-      navigate(from, { replace: true })
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", (await supabase.auth.getUser()).data.user?.id)
+        .single()
+
+      if (profile?.role === "admin" || profile?.role === "loan_officer") {
+        navigate("/admin", { replace: true })
+      } else {
+        navigate(from, { replace: true })
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed")
     } finally {
