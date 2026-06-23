@@ -29,9 +29,6 @@ const navItems: AdminNavItem[] = [
   { icon: ShieldCheck, label: "KYC Review", path: "/admin/kyc", badge: true },
   { icon: Landmark, label: "Loan Management", path: "/admin/loans" },
   { icon: BarChart3, label: "Analytics", path: "/admin/analytics" },
-  { icon: Users, label: "Customers", path: "/admin/customers" },
-  { icon: Bell, label: "Notifications", path: "/admin/notifications", badge: true },
-  { icon: ScrollText, label: "Audit Logs", path: "/admin/audit-log" },
   { icon: Settings2, label: "Settings", path: "/admin/settings" },
 ]
 
