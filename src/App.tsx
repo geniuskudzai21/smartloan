@@ -2,6 +2,8 @@ import { Routes, Route } from "react-router-dom"
 import LandingPage from "@/pages/LandingPage"
 import AuthPage from "@/pages/AuthPage"
 import DashboardHome from "@/pages/DashboardHome"
+import AdminDashboardHome from "@/pages/AdminDashboardHome"
+import AdminApplicationsPage from "@/pages/AdminApplicationsPage"
 import LoanApplicationPage from "@/pages/LoanApplicationPage"
 import KYCUploadPage from "@/pages/KYCUploadPage"
 import MobileMoneyPage from "@/pages/MobileMoneyPage"
@@ -34,8 +36,8 @@ function App() {
 
       <Route element={<RequireAuth role="staff" />}>
         <Route element={<AdminLayout />}>
-          <Route path="/admin" element={<div className="p-8 text-lg font-semibold text-foreground">Overview coming soon</div>} />
-          <Route path="/admin/applications" element={<div className="p-8 text-lg font-semibold text-foreground">Applications coming soon</div>} />
+          <Route path="/admin" element={<AdminDashboardHome />} />
+          <Route path="/admin/applications" element={<AdminApplicationsPage />} />
           <Route path="/admin/applications/:id" element={<div className="p-8 text-lg font-semibold text-foreground">Application Detail coming soon</div>} />
           <Route path="/admin/kyc" element={<div className="p-8 text-lg font-semibold text-foreground">KYC Review coming soon</div>} />
           <Route path="/admin/loans" element={<div className="p-8 text-lg font-semibold text-foreground">Loan Management coming soon</div>} />

@@ -224,11 +224,14 @@ export type ApplicationSummary = {
   applicant_id: string
   first_name: string | null
   last_name: string | null
+  email: string | null
   loan_amount: number | null
+  loan_purpose: string | null
   status: ApplicationStatus
   submitted_at: string | null
   ai_credit_score: number | null
   ai_risk_level: RiskLevel | null
+  reviewed_by: string | null
 }
 
 export type DashboardStats = {

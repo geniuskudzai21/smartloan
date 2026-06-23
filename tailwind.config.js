@@ -58,6 +58,10 @@ export default {
         full: "9999px",
       },
       keyframes: {
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
         "fade-in-up": {
           "0%": { opacity: "0", transform: "translateY(12px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
@@ -86,6 +90,15 @@ export default {
           "0%": { opacity: "0", transform: "translateY(8px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        "slide-down": {
+          "0%": { transform: "translateY(-8px)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        "pulse-ring": {
+          "0%": { boxShadow: "0 0 0 0 rgba(239,68,68,0.4)" },
+          "70%": { boxShadow: "0 0 0 6px rgba(239,68,68,0)" },
+          "100%": { boxShadow: "0 0 0 0 rgba(239,68,68,0)" },
+        },
       },
       animation: {
         "fade-in-up": "fade-in-up 300ms ease-out",
@@ -95,6 +108,9 @@ export default {
         "pulse-shimmer": "pulse-shimmer 1.5s infinite",
         "color-fade": "color-fade 300ms ease-in-out",
         "count-up": "count-up 600ms ease-out",
+        "fade-in": "fade-in 300ms ease-out",
+        "slide-down": "slide-down 200ms ease-out",
+        "pulse-ring": "pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
       },
     },
   },
