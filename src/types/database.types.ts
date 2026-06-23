@@ -46,6 +46,11 @@ export interface Database {
         Insert: Partial<TicketMessage>
         Update: Partial<TicketMessage>
       }
+      audit_logs: {
+        Row: AuditLog
+        Insert: Partial<AuditLog>
+        Update: Partial<AuditLog>
+      }
     }
     Views: {
       v_application_summary: {
@@ -80,8 +85,21 @@ export type Profile = {
   country: string | null
   postal_code: string | null
   notification_preferences: Record<string, boolean> | null
+  is_active: boolean | null
   created_at: string
   updated_at: string
+}
+
+export type AuditLog = {
+  id: string
+  actor_id: string
+  action: string
+  entity_type: string
+  entity_id: string
+  old_values: Record<string, unknown> | null
+  new_values: Record<string, unknown> | null
+  ip_address: string | null
+  created_at: string
 }
 
 /*

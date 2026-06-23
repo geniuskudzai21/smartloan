@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase"
-import type { ApplicationSummary, ApplicationStatus, DashboardStats, Profile, RiskLevel, SupportTicket } from "@/types/database.types"
+import type { ApplicationSummary, ApplicationStatus, DashboardStats, Profile, RiskLevel, SupportTicket, AuditLog } from "@/types/database.types"
 
 export interface AppListFilters {
   search: string
@@ -519,6 +519,132 @@ export async function updateLoanStatus(
   )
   if (error) throw error
   return data
+}
+
+/* ─── Platform Settings ─── */
+
+export async function getPlatformSetting(key: string): Promise<unknown> {
+  const { data, error } = await supabase
+    .from("platform_settings")
+    .select("value")
+    .eq("key", key)
+    .single()
+  if (error && error.code !== "PGRST116") throw error
+  return data?.value ?? null
+}
+
+export async function getAllPlatformSettings(): Promise<Record<string, unknown>> {
+  const { data, error } = await supabase
+    .from("platform_settings")
+    .select("*")
+  if (error) throw error
+  const map: Record<string, unknown> = {}
+  for (const row of data ?? []) {
+    map[row.key] = row.value
+  }
+  return map
+}
+
+export async function setPlatformSetting(key: string, value: unknown): Promise<void> {
+  const { error } = await supabase
+    .from("platform_settings")
+    .upsert({ key, value }, { onConflict: "key" })
+  if (error) throw error
+}
+
+/* ─── Staff Management ─── */
+
+export async function listStaffMembers(): Promise<Profile[]> {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("*")
+    .in("role", ["admin", "loan_officer"])
+    .order("created_at", { ascending: false })
+  if (error) throw error
+  return data ?? []
+}
+
+export async function updateStaffRole(userId: string, role: "admin" | "loan_officer"): Promise<void> {
+  const { error } = await supabase
+    .from("profiles")
+    .update({ role })
+    .eq("id", userId)
+  if (error) throw error
+}
+
+export async function toggleStaffActive(userId: string, isActive: boolean): Promise<void> {
+  const { error } = await supabase
+    .from("profiles")
+    .update({ is_active: isActive })
+    .eq("id", userId)
+  if (error) throw error
+}
+
+export async function inviteStaffMember(email: string, role: string): Promise<void> {
+  const { error } = await supabase.functions.invoke("invite-staff", {
+    body: { email, role },
+  })
+  if (error) throw error
+}
+
+/* ─── Audit Logs ─── */
+
+export interface AuditLogFilters {
+  dateFrom: string | null
+  dateTo: string | null
+  actor: string | null
+  action: string | null
+}
+
+export async function getAuditLogs(
+  filters: AuditLogFilters,
+  page: number,
+  pageSize = 20,
+): Promise<{ data: AuditLog[]; total: number }> {
+  let query = supabase
+    .from("audit_logs")
+    .select("*", { count: "exact" })
+
+  if (filters.dateFrom) {
+    query = query.gte("created_at", filters.dateFrom)
+  }
+  if (filters.dateTo) {
+    query = query.lte("created_at", filters.dateTo)
+  }
+  if (filters.actor) {
+    query = query.eq("actor_id", filters.actor)
+  }
+  if (filters.action) {
+    query = query.ilike("action", `%${filters.action}%`)
+  }
+
+  const { data, error, count } = await query
+    .order("created_at", { ascending: false })
+    .range((page - 1) * pageSize, page * pageSize - 1)
+
+  if (error) throw error
+  return { data: data ?? [], total: count ?? 0 }
+}
+
+export async function getAuditActorOptions(): Promise<{ id: string; name: string }[]> {
+  const { data, error } = await supabase
+    .from("audit_logs")
+    .select("actor_id")
+  if (error) throw error
+
+  const uniqueIds = [...new Set((data ?? []).map((r) => r.actor_id))]
+  if (uniqueIds.length === 0) return []
+
+  const { data: profiles, error: pErr } = await supabase
+    .from("profiles")
+    .select("id, first_name, last_name, email")
+    .in("id", uniqueIds)
+  if (pErr) throw pErr
+
+  return (profiles ?? []).map((p) => ({
+    id: p.id,
+    name: [p.first_name, p.last_name].filter(Boolean).join(" ") || p.email || p.id,
+  }))
 }
 
 export async function registerUser(

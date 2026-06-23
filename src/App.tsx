@@ -7,6 +7,7 @@ import AdminApplicationsPage from "@/pages/AdminApplicationsPage"
 import AdminAnalyticsPage from "@/pages/AdminAnalyticsPage"
 import AdminApplicationDetailPage from "@/pages/AdminApplicationDetailPage"
 import AdminKYCReviewPage from "@/pages/AdminKYCReviewPage"
+import AdminSettingsPage from "@/pages/AdminSettingsPage"
 import LoanApplicationPage from "@/pages/LoanApplicationPage"
 import KYCUploadPage from "@/pages/KYCUploadPage"
 import MobileMoneyPage from "@/pages/MobileMoneyPage"
@@ -48,7 +49,7 @@ function App() {
           <Route path="/admin/customers" element={<div className="p-8 text-lg font-semibold text-foreground">Customers coming soon</div>} />
           <Route path="/admin/notifications" element={<div className="p-8 text-lg font-semibold text-foreground">Notifications coming soon</div>} />
           <Route path="/admin/audit-log" element={<div className="p-8 text-lg font-semibold text-foreground">Audit Log coming soon</div>} />
-          <Route path="/admin/settings" element={<div className="p-8 text-lg font-semibold text-foreground">Settings coming soon</div>} />
+          <Route path="/admin/settings" element={<AdminSettingsPage />} />
         </Route>
       </Route>
     </Routes>
