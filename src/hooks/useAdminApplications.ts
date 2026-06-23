@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react"
+import { useState, useEffect, useCallback, useRef, useMemo } from "react"
 import { useSearchParams } from "react-router-dom"
 import {
   listApplications,
@@ -63,8 +63,8 @@ export function useAdminApplications() {
   const [data, setData] = useState<AppListResponse>({ data: [], total: 0 })
   const [loading, setLoading] = useState(true)
   const page = Number(searchParams.get("page") ?? "1")
-  const sort = parseSortParam(searchParams.get("sort"))
-  const filters = parseFilters(searchParams)
+  const sort = useMemo(() => parseSortParam(searchParams.get("sort")), [searchParams])
+  const filters = useMemo(() => parseFilters(searchParams), [searchParams])
   const abortRef = useRef<AbortController | null>(null)
 
   const fetchData = useCallback(async () => {

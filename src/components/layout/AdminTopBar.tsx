@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-import { Menu, Search, Bell, UserCircle, LogOut, ArrowLeftRight } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Menu, Bell, UserCircle, LogOut, ArrowLeftRight } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
 import { useNotificationStore } from "@/store/notificationStore"
 import { useUIStore } from "@/store/uiStore"
@@ -25,7 +24,6 @@ export function AdminTopBar() {
   const unreadCount = useNotificationStore((s) => s.unreadCount)
   const toggleSidebar = useUIStore((s) => s.toggleSidebar)
 
-  const [searchOpen, setSearchOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
@@ -68,32 +66,7 @@ export function AdminTopBar() {
 
       <div className="flex-1" />
 
-      <div
-        className={cn(
-          "relative transition-all duration-200",
-          searchOpen ? "md:w-80 w-full" : "w-9",
-        )}
-      >
-        <button
-          onClick={() => setSearchOpen(true)}
-          className={cn(
-            "flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-            searchOpen && "hidden",
-          )}
-        >
-          <Search className="h-4 w-4" />
-        </button>
-        <div className={cn("hidden md:block", searchOpen && "!block")}>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Search applications, customers..."
-            className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-            onBlur={() => setSearchOpen(false)}
-            autoFocus={searchOpen}
-          />
-        </div>
-      </div>
+
 
       <button
         onClick={() => navigate("/admin/notifications")}
