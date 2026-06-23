@@ -4,6 +4,7 @@ import AuthPage from "@/pages/AuthPage"
 import DashboardHome from "@/pages/DashboardHome"
 import AdminDashboardHome from "@/pages/AdminDashboardHome"
 import AdminApplicationsPage from "@/pages/AdminApplicationsPage"
+import AdminAnalyticsPage from "@/pages/AdminAnalyticsPage"
 import AdminApplicationDetailPage from "@/pages/AdminApplicationDetailPage"
 import AdminKYCReviewPage from "@/pages/AdminKYCReviewPage"
 import LoanApplicationPage from "@/pages/LoanApplicationPage"
@@ -43,7 +44,7 @@ function App() {
           <Route path="/admin/applications/:id" element={<AdminApplicationDetailPage />} />
           <Route path="/admin/kyc" element={<AdminKYCReviewPage />} />
           <Route path="/admin/loans" element={<div className="p-8 text-lg font-semibold text-foreground">Loan Management coming soon</div>} />
-          <Route path="/admin/analytics" element={<div className="p-8 text-lg font-semibold text-foreground">Analytics coming soon</div>} />
+          <Route path="/admin/analytics" element={<AdminAnalyticsPage />} />
           <Route path="/admin/customers" element={<div className="p-8 text-lg font-semibold text-foreground">Customers coming soon</div>} />
           <Route path="/admin/notifications" element={<div className="p-8 text-lg font-semibold text-foreground">Notifications coming soon</div>} />
           <Route path="/admin/audit-log" element={<div className="p-8 text-lg font-semibold text-foreground">Audit Log coming soon</div>} />
